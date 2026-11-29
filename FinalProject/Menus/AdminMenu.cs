@@ -142,7 +142,7 @@ namespace FinalProject
         {
             foreach (var user in DataStorage.Users)
             {
-                Console.WriteLine($"Username: {user.Username}_{user.Role}, Role: {user.Role}, Active: {user.IsActive}");
+                Console.WriteLine($"Username: {user.Username}_{user.Role} \nRole: {user.Role} \nStatus: {user.IsActive}\n");
             }
         }
 
@@ -152,7 +152,7 @@ namespace FinalProject
             foreach (var user in DataStorage.Users.Where(u => !u.IsActive))
             {
                 count++;
-                Console.WriteLine($"Username: {user.Username}_{user.Role}, Role: {user.Role}, Active: {user.IsActive}");
+                Console.WriteLine($"Username: {user.Username}_{user.Role} \nRole: {user.Role} \nStatus: {user.IsActive}\n");
             }
 
             if (count == 0)
@@ -168,7 +168,7 @@ namespace FinalProject
             foreach (var user in DataStorage.Users.Where(u => u.IsActive))
             {
                 activeCount++;
-                Console.WriteLine($"Username: {user.Username}_{user.Role}, Role: {user.Role}, Active: {user.IsActive}");
+                Console.WriteLine($"Username: {user.Username}_{user.Role}, Role: {user.Role}, Status: {user.IsActive}");
             }
 
             if (activeCount == 0)
@@ -275,7 +275,7 @@ namespace FinalProject
             }
             if (choices.Count == 0)
             {
-                Console.WriteLine("No active users available to inactivate.");
+                Console.WriteLine("No active users available to deactivate.");
                 return;
             }
             for (int i = 0; i < choices.Count; i++)
@@ -284,7 +284,7 @@ namespace FinalProject
             }
 
             Console.WriteLine();
-            Console.Write("Please select a user to inactivate: ");
+            Console.Write("Please select a user to deactivate: ");
             var input = Console.ReadLine();
 
             User selectedUser = null;
@@ -303,7 +303,7 @@ namespace FinalProject
             }
 
             selectedUser.IsActive = false;
-            Console.WriteLine($"User {selectedUser.Username}_{selectedUser.Role} has been inactivated.");
+            Console.WriteLine($"User {selectedUser.Username}_{selectedUser.Role} has been deactivated.");
         }
     }
 }
