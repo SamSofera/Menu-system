@@ -168,7 +168,7 @@ namespace FinalProject
             foreach (var user in DataStorage.Users.Where(u => u.IsActive))
             {
                 activeCount++;
-                Console.WriteLine($"Username: {user.Username}_{user.Role}, Role: {user.Role}, Status: {user.IsActive}");
+                Console.WriteLine($"Username: {user.Username}_{user.Role} \nRole: {user.Role} \nStatus: {user.IsActive}\n");
             }
 
             if (activeCount == 0)
