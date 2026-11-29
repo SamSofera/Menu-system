@@ -87,14 +87,12 @@ namespace FinalProject
 
             foreach (var user in DataStorage.Users)
             {
-                string fullUsername = user.Username + "_" + user.Role;
-                string fullPassword = user.Username + "_" + user.Password;
 
-                if (fullUsername == username && fullPassword == password && user.Role == role)
+                if (user.Username == username && user.Password == password && user.Role == role)
                 {
                     if (user.IsActive == true)
                     {
-                        Console.WriteLine($"\nLogin successful! Welcome, {fullUsername}.\n");
+                        Console.WriteLine($"\nLogin successful! Welcome, {user.Username}_{user.Role}.\n");
                         return user;
                     }
                     else
